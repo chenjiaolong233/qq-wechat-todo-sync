@@ -65,9 +65,10 @@ PLACEHOLDER_RE = re.compile(
     r"(?:[:：][^\]]{0,80})?\]")
 
 # 系统事件文案：撤回、入群、禁言、红包领取…对找待办无用，标 is_system 后压掉
+# [系统消息] 后缀是 qq_db_export.py 给数据库直读模式加的标记（灰条提示统一带这个前缀）
 SYSTEM_RE = re.compile(
-    r"(撤回了一条消息|加入了群聊|加入了本群|邀请.{0,20}加入|移出了群聊|"
-    r"退出了群聊|修改了群名|拍了拍|开启了全员禁言|解除了全员禁言|"
+    r"(\[系统消息\]|撤回了一条消息|加入了群聊|加入了本群|邀请.{0,20}加入|移出了群聊|"
+    r"退出了群聊|修改了群名|拍了拍|戳了戳|抱了你|开启了全员禁言|解除了全员禁言|"
     r"领取了.{0,10}红包|上传了群文件|成为群管理员|"
     r"以上是历史消息|以下为新消息)")
 
@@ -132,7 +133,12 @@ def parse_file(path: str, self_names: list[str], default_type: str,
     """解析单个导出文件。
 
     返回 ({chat_name: chat_dict}, meta)，chat_dict 里 messages 未按时间窗过滤。
+
+    self_names 这里会补上 DEFAULT_SELF_NAMES——QQ 导出和数据库渲染都把本人写成
+    「我(QQ号)」，拆分后 sender 就是「我」。让函数自己兜住，别指望调用方记得拼。
     """
+    self_names = list(dict.fromkeys([str(n) for n in self_names if str(n).strip()]
+                                    + DEFAULT_SELF_NAMES))
     chats: dict[str, dict] = {}
     meta = {"file": os.path.basename(path), "encoding": "", "lines": 0,
             "raw_messages": 0, "unparsed": 0}

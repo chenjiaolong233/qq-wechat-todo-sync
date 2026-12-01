@@ -44,10 +44,13 @@ if hasattr(sys.stdout, "reconfigure"):
 # 默认更新范围：纯代码，脱敏后通用，不含量身定制的数据
 CODE_PATHS = [
     "scripts/common_config.py",
+    "scripts/qq_db_export.py",
+    "scripts/qq_proto.py",
     "scripts/fetch_qq_export.py",
     "scripts/fetch_wechat.py",
     "scripts/push_wechat.py",
     "scripts/bootstrap.py",
+    "tests/test_render.py",
     "config.example.json",
 ]
 

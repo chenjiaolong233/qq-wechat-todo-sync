@@ -20,10 +20,16 @@
   "_schedule": "两条定时任务的时刻，仅供参考，实际由 automation 的 RRULE 决定",
 
   "qq_export_dir": "",
-  "_qq_export_dir": "QQ 官方导出目录。QQ 侧边栏→更多→聊天记录管理→导出→文本文件(.txt)。留空则 QQ 侧不采集",
+  "_qq_export_dir": "QQ 官方导出目录（可选兜底）。QQ 侧边栏→更多→聊天记录管理→导出→文本文件(.txt)。留空则不开这条通道",
+
+  "qq_db_root": "",
+  "_qq_db_root": "QQ NT 数据库直读：nt_qq 目录，如 C:/Users/你/Documents/Tencent Files/<QQ号>/nt_qq。留空自动探测",
+
+  "qq_key_cache": "",
+  "_qq_key_cache": "qq-dump 取密钥生成的 keys.json 路径。留空则在 ~/qq-dump/.cache 等常见位置自动找",
 
   "qq_self_names": [],
-  "_qq_self_names": "本人 QQ 昵称，用于识别「我发的消息」。内置还认「我/本人/自己」",
+  "_qq_self_names": "本人 QQ 昵称，用于识别「我发的消息」和「@我」。内置还认「我/本人/自己」",
 
   "wechat_cli": "",
   "_wechat_cli": "wechat-cli 可执行文件绝对路径，留空则从 PATH 找"

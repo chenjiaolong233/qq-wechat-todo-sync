@@ -24,7 +24,11 @@ DEFAULT_CONFIG = {
     "schedule": "11:00,16:30",
     # QQ 官方导出目录（QQ 9.9.30+ 侧边栏→更多→聊天记录管理→导出→文本文件）
     "qq_export_dir": "",
-    # 本人 QQ 昵称，用于把「我发的消息」识别出来（内置还认「我/本人/自己」）
+    # QQ NT 数据库直读：nt_qq 目录，留空则从「我的文档/Tencent Files/<QQ号>/nt_qq」自动找
+    "qq_db_root": "",
+    # qq-dump 取密钥生成的 keys.json，留空则在常见位置自动找
+    "qq_key_cache": "",
+    # 本人 QQ 昵称，用于把「我发的消息」「@我」识别出来（内置还认「我/本人/自己」）
     "qq_self_names": [],
     # wechat-cli 可执行文件路径，留空则走 PATH
     "wechat_cli": "",
