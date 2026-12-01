@@ -51,16 +51,35 @@ def log(msg: str) -> None:
     print(msg, file=sys.stderr)
 
 
-def find_cli() -> str | None:
+def find_cli(configured: str = "") -> str | None:
+    """找 wechat-cli 可执行文件。
+
+    顺序：配置里的绝对路径 → PATH → 脚本目录 → ~/.wechat-cli/。
+    之前漏了「配置里的绝对路径」这一环，导致 config.json 填了 wechat_cli
+    但 PATH 里没有时仍然报「未找到」——这是最容易踩的一次性配置坑。
+    """
+    if configured:
+        path = os.path.expanduser(configured)
+        if os.path.isfile(path):
+            return path
+        log(f"[WARN] config.json 的 wechat_cli 不存在：{path}，改为自动探测")
+
     for name in ("wechat-cli", "wxcli"):
         path = shutil.which(name)
         if path:
             return path
+
     home = os.path.expanduser("~")
-    for candidate in (
+    candidates = [
+        # Windows 上 pip 默认把入口脚本装到这，但常常不在 PATH 里
+        os.path.join(home, "AppData", "Roaming", "Python",
+                     f"Python{sys.version_info.major}{sys.version_info.minor}",
+                     "Scripts", "wechat-cli.exe"),
+        os.path.join(home, ".local", "bin", "wechat-cli"),
         os.path.join(home, ".wechat-cli", "wxcli.cmd"),
         os.path.join(home, ".wechat-cli", "wxcli"),
-    ):
+    ]
+    for candidate in candidates:
         if os.path.isfile(candidate):
             return candidate
     return None
@@ -191,7 +210,7 @@ def main() -> int:
         cc.print_mute_policy(cfg, include_muted)
         return 0
 
-    cli = args.cli or find_cli()
+    cli = args.cli or find_cli(str(cfg.get("wechat_cli") or ""))
     if not cli:
         log("[ERROR] 未找到 wechat-cli / wxcli。安装："
             "pip install git+https://github.com/maomao3334/wechat-cli-plus.git "
