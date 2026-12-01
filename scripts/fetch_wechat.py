@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """从 wechat-cli（wechat-cli-plus）读取本地微信消息，输出统一 JSON。
 

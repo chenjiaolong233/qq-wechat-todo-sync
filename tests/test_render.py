@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """自测：不碰 QQ 数据库，只验证渲染规则与 TXT 格式契约。
 

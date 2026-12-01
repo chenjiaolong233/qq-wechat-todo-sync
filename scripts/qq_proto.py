@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """protobuf 线格式最小解析器 —— 只为拆 QQ NT 的 40800 消息体。
 

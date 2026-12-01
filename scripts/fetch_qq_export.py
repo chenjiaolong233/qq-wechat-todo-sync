@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """解析 QQ 官方导出的聊天记录 TXT，输出与 fetch_wechat.py 一致的 JSON。
 

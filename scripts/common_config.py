@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """共享配置：config.json 读取 + 免打扰（muted）群策略。
 

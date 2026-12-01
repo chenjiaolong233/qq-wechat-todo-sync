@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """把待办摘要推送到微信（Server酱 / PushPlus / 自定义 webhook）。
 

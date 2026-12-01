@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """从 QQ NT 本地数据库直读聊天记录，输出与 QQ 官方「导出文本文件」一致的 TXT。
 
