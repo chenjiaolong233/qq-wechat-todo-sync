@@ -1,0 +1,30 @@
+﻿{
+  "_说明": "配置说明见 SKILL.md 的 Step 0。改完直接跑脚本即生效，无需重启。",
+
+  "sct_sendkey": "",
+  "_sct_sendkey": "Server酱 SendKey，可选加推通道。留空则跳过",
+
+  "pushplus_token": "",
+  "_pushplus_token": "PushPlus token，可选加推通道。留空则跳过",
+
+  "push_channel": "session",
+  "_push_channel": "session=只发当前会话（默认）；wechat=同时加推微信",
+
+  "include_muted": true,
+  "_include_muted": "true=统计消息免打扰的会话（安全默认）；false=按 muted_chats 名单跳过",
+
+  "muted_chats": [],
+  "_muted_chats": "免打扰跳过名单，群名或群ID均可，长度≥3 的名称按子串匹配",
+
+  "schedule": "11:00,16:30",
+  "_schedule": "两条定时任务的时刻，仅供参考，实际由 automation 的 RRULE 决定",
+
+  "qq_export_dir": "",
+  "_qq_export_dir": "QQ 官方导出目录。QQ 侧边栏→更多→聊天记录管理→导出→文本文件(.txt)。留空则 QQ 侧不采集",
+
+  "qq_self_names": [],
+  "_qq_self_names": "本人 QQ 昵称，用于识别「我发的消息」。内置还认「我/本人/自己」",
+
+  "wechat_cli": "",
+  "_wechat_cli": "wechat-cli 可执行文件绝对路径，留空则从 PATH 找"
+}

@@ -1,0 +1,22 @@
+# 本机配置：含导出目录、推送密钥、项目 ID，绝不入库
+config.json
+
+# bootstrap 自动备份
+scripts/.backup/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 运行时产物：采集快照、报告、台账都是个人数据
+待办同步/
+原始消息/
+*.local.json
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

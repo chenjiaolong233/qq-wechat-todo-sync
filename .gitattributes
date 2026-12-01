@@ -1,0 +1,11 @@
+# 统一用 LF。bootstrap.py 靠 git blob sha 比对本地与远程，
+# 行尾被转换会让 sha 永远对不上，每次 --check 都误报「有差异」。
+* text=auto eol=lf
+
+*.py   text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+
+# 这个样本故意用 GBK 编码，用来测试 encoding 自动识别。
+# 绝不能做行尾转换，否则样本失真。
+tests/fixtures/qq_sample_gbk.txt -text
